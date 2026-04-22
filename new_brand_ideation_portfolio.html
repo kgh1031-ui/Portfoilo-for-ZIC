@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW BRAND PROPOSAL — JIC Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --a-primary: #1A2B1F;
+    --a-accent: #4A7C59;
+    --a-bright: #8FBE6E;
+    --a-light: #E8F0E2;
+    --a-cream: #F5F2EB;
+    --a-dark: #0D1810;
+
+    --b-primary: #1C1018;
+    --b-accent: #C2456A;
+    --b-bright: #E87FA0;
+    --b-light: #F5E8EE;
+    --b-sand: #F0EBE3;
+    --b-dark: #110B0F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #0A0A0A;
+    color: #F0EDE8;
+    overflow-x: hidden;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    height: 100vh;
+    min-height: 700px;
+    background: #0A0A0A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 70%);
+  }
+  .cover-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 32px;
+  }
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 12vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: #F0EDE8;
+  }
+  .cover-title span { color: #888; }
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: #AAA;
+    margin-top: 24px;
+    letter-spacing: 0.05em;
+  }
+  .cover-divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, #555, transparent);
+    margin: 48px auto;
+  }
+  .brand-pills {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+  .brand-pill {
+    padding: 10px 28px;
+    border: 1px solid #333;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #888;
+  }
+  .brand-pill.a { border-color: #4A7C59; color: #8FBE6E; }
+  .brand-pill.b { border-color: #C2456A; color: #E87FA0; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    padding: 120px 80px 0;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-tag.green { color: #8FBE6E; }
+  .section-tag.pink { color: #E87FA0; }
+  .section-tag.white { color: #888; }
+
+  /* ─── KEYWORD ANALYSIS ─── */
+  .keyword-section {
+    padding: 100px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .keyword-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: 0.05em;
+    margin-bottom: 60px;
+  }
+  .keyword-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #1A1A1A;
+    margin-bottom: 60px;
+  }
+  .keyword-card {
+    background: #111;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .keyword-card:hover { background: #161616; }
+  .keyword-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: #1E1E1E;
+    line-height: 1;
+  }
+  .keyword-card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 12px;
+  }
+  .keyword-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: #F0EDE8;
+    margin-bottom: 16px;
+  }
+  .keyword-card-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #888;
+    font-weight: 300;
+  }
+  .keyword-card.accent .keyword-card-title { color: #8FBE6E; }
+
+  /* ─── BRAND SECTION A ─── */
+  .brand-a {
+    background: var(--a-primary);
+    min-height: 100vh;
+    position: relative;
+  }
+  .brand-a-hero {
+    padding: 100px 80px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .brand-name-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 120px);
+    line-height: 0.85;
+    letter-spacing: 0.02em;
+  }
+  .brand-name-display .line1 { display: block; }
+  .brand-name-display .line2 { display: block; opacity: 0.35; }
+  .brand-name-a { color: var(--a-bright); }
+  .brand-meta {
+    padding-bottom: 8px;
+  }
+  .brand-meta-item {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    align-items: flex-start;
+  }
+  .brand-meta-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(143,190,110,0.6);
+    min-width: 120px;
+    padding-top: 2px;
+  }
+  .brand-meta-value {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(240,237,232,0.85);
+    font-weight: 300;
+  }
+  .brand-meta-value strong {
+    font-weight: 700;
+    color: #F0EDE8;
+  }
+
+  /* Content blocks */
+  .content-section {
+    padding: 0 80px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .content-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 60px;
+    padding: 60px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .content-row-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: rgba(255,255,255,0.15);
+  }
+  .content-row-label span {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(143,190,110,0.7);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .content-body { color: rgba(240,237,232,0.8); }
+
+  /* Sub-heading inside content */
+  .sub-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+    color: #F0EDE8;
+  }
+  .sub-heading.a { color: var(--a-bright); }
+  .sub-heading.b { color: var(--b-bright); }
+
+  .body-text {
+    font-size: 14px;
+    line-height: 2;
+    font-weight: 300;
+    color: rgba(240,237,232,0.75);
+    margin-bottom: 20px;
+  }
+
+  /* Keyword chips */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .chip {
+    padding: 7px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(240,237,232,0.7);
+  }
+  .chip.a { border-color: var(--a-accent); color: var(--a-bright); }
+  .chip.b { border-color: var(--b-accent); color: var(--b-bright); }
+
+  /* 3-col content grid */
+  .tri-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+  }
+  .tri-cell {
+    padding: 32px 28px;
+    background: var(--a-primary);
+  }
+  .brand-b .tri-cell { background: var(--b-primary); }
+  .tri-cell-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+  .tri-cell-title.a { color: var(--a-bright); }
+  .tri-cell-title.b { color: var(--b-bright); }
+  .tri-cell-body {
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(240,237,232,0.65);
+    font-weight: 300;
+  }
+
+  /* Positioning map visual */
+  .pos-map {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 500px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .pos-map-axis-h {
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .pos-map-axis-v {
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .pos-label {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .pos-dot {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .pos-dot-label {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  /* Color palette */
+  .palette {
+    display: flex;
+    gap: 2px;
+    height: 80px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  .swatch {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+  }
+  .swatch-label {
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    white-space: nowrap;
+  }
+
+  /* Look themes */
+  .look-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .look-card {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .look-card-bg-a {
+    background: linear-gradient(160deg, #2C4A35 0%, #1A2B1F 60%, #0D1810 100%);
+  }
+  .look-card-bg-b {
+    background: linear-gradient(160deg, #3A1F2A 0%, #1C1018 60%, #110B0F 100%);
+  }
+  .look-card-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    opacity: 0.07;
+    letter-spacing: 0.05em;
+  }
+  .look-card-content {
+    padding: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .look-card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 10px;
+  }
+  .look-card-theme {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .look-card-desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+
+  /* Price table */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  .price-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-align: left;
+    font-weight: 400;
+  }
+  .price-table td {
+    padding: 16px 0;
+    font-size: 13px;
+    color: rgba(240,237,232,0.7);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .price-table td:last-child { color: rgba(240,237,232,0.5); font-size: 12px; }
+
+  /* ─── BRAND SECTION B ─── */
+  .brand-b {
+    background: var(--b-primary);
+    min-height: 100vh;
+    position: relative;
+  }
+  .brand-name-b { color: var(--b-bright); }
+
+  .content-row.b-row .content-row-label {
+    color: rgba(255,255,255,0.12);
+  }
+  .content-row.b-row .content-row-label span {
+    color: rgba(226,127,160,0.7);
+  }
+
+  /* ─── DIVIDER ─── */
+  .brand-divider {
+    height: 3px;
+    background: linear-gradient(to right, var(--a-accent), var(--a-bright), #555, var(--b-bright), var(--b-accent));
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: #0A0A0A;
+    padding: 80px;
+    text-align: center;
+    border-top: 1px solid #1A1A1A;
+  }
+  .footer-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #333;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.15em;
+    color: #F0EDE8;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #F0EDE8; }
+  .nav-links a.active-a { color: #8FBE6E; }
+  .nav-links a.active-b { color: #E87FA0; }
+
+  /* item ratio visual */
+  .ratio-bar {
+    height: 32px;
+    display: flex;
+    margin-top: 20px;
+    overflow: hidden;
+    gap: 2px;
+  }
+  .ratio-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(0,0,0,0.6);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  /* brand section subtitle bar */
+  .brand-section-bar {
+    display: flex;
+    gap: 40px;
+    padding: 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    align-items: center;
+  }
+  .brand-section-bar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    opacity: 0.12;
+    min-width: 80px;
+  }
+  .brand-section-bar-info {}
+  .brand-section-bar-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .brand-section-bar-ko {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-top: 6px;
+  }
+
+  /* dual col */
+  .dual-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .keyword-section, .content-section, .brand-a-hero { padding-left: 24px; padding-right: 24px; }
+    .keyword-grid, .tri-grid, .look-grid { grid-template-columns: 1fr; }
+    .brand-a-hero, .content-row, .dual-col { grid-template-columns: 1fr; }
+    .brand-section-bar { padding-left: 24px; padding-right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">JIC PORTFOLIO</div>
+  <ul class="nav-links">
+    <li><a href="#keywords" class="active-a">키워드 분석</a></li>
+    <li><a href="#brand-a" class="active-a">Brand A — TERRAL</a></li>
+    <li><a href="#brand-b" class="active-b">Brand B — PÉTALE</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ COVER ══════════ -->
+<section class="cover">
+  <p class="cover-eyebrow">젯아이씨 신규브랜드 디자이너 채용 포트폴리오</p>
+  <h1 class="cover-title">NEW<br><span>BRAND</span><br>PROPOSAL</h1>
+  <p class="cover-subtitle">두 가지 신규 브랜드 아이데이션 — 2026</p>
+  <div class="cover-divider"></div>
+  <div class="brand-pills">
+    <div class="brand-pill a">Brand A · TERRAL · 영 아웃도어</div>
+    <div class="brand-pill b">Brand B · PÉTALE · 여성 캐주얼</div>
+  </div>
+</section>
+
+
+<!-- ══════════ KEYWORD ANALYSIS ══════════ -->
+<section id="keywords" style="background:#0A0A0A; padding-bottom: 100px;">
+  <div class="keyword-section">
+    <p class="section-tag white">— 공고 분석</p>
+    <h2 class="keyword-heading">젯아이씨가<br>중요하게 보는 것</h2>
+    <p class="body-text" style="max-width:700px; margin-bottom:60px;">
+      웨스트우드(정통 기능성 아웃도어 · 40~50대 메인)와 엘레쎄(이탈리아 레트로 스포츠)를 전개해온 젯아이씨는 <strong>가성비 × 기능성 × 스타일리쉬</strong>를 핵심 DNA로 삼아왔습니다. 신규 브랜드 디자이너에게는 이 DNA를 새로운 소비자층으로 확장하는 역량을 기대할 것입니다.
+    </p>
+    <div class="keyword-grid">
+      <div class="keyword-card accent" data-num="01">
+        <p class="keyword-card-tag">Key Keyword 01</p>
+        <p class="keyword-card-title">가성비 × 품질 균형</p>
+        <p class="keyword-card-desc">웨스트우드의 슬로건 'Good Quality, Good Price'에서 드러나듯, 거품 없는 합리적 가격과 실질적 품질을 동시에 구현하는 능력이 최우선입니다. 신규 브랜드도 이 원칙을 유지하면서 타겟을 달리해야 합니다.</p>
+      </div>
+      <div class="keyword-card" data-num="02">
+        <p class="keyword-card-tag">Key Keyword 02</p>
+        <p class="keyword-card-title">기능성 + 스타일 융합</p>
+        <p class="keyword-card-desc">단순 기능복이 아닌 '스타일리쉬 아웃도어 캐주얼'을 지향해온 회사입니다. 착용 맥락이 야외→도심으로 확장되는 트렌드(고프코어, 테크웨어)를 이해하고 디자인에 녹일 수 있어야 합니다.</p>
+      </div>
+      <div class="keyword-card" data-num="03">
+        <p class="keyword-card-tag">Key Keyword 03</p>
+        <p class="keyword-card-title">브랜드 차별화 능력</p>
+        <p class="keyword-card-desc">기존 웨스트우드·엘레쎄와 겹치지 않는 포지셔닝을 설계해야 합니다. 자사 포트폴리오 내 카니발라이제이션 없이 새로운 고객층을 개척하는 전략적 시각이 필요합니다.</p>
+      </div>
+      <div class="keyword-card" data-num="04">
+        <p class="keyword-card-tag">Key Keyword 04</p>
+        <p class="keyword-card-title">신규 타겟 이해력</p>
+        <p class="keyword-card-desc">웨스트우드 메인 타겟이 40~50대인 점을 감안할 때 신규 브랜드는 20~30대 소비자 접점 확보가 목표일 가능성이 높습니다. MZ세대의 라이프스타일, 소비 패턴, SNS 커뮤니케이션에 대한 이해가 중요합니다.</p>
+      </div>
+      <div class="keyword-card" data-num="05">
+        <p class="keyword-card-tag">Key Keyword 05</p>
+        <p class="keyword-card-title">상품 기획력 (MD 시각)</p>
+        <p class="keyword-card-desc">중소 패션기업 특성상 디자이너가 아이템 믹스, 시즌 전략, 가격 설정까지 폭넓게 관여합니다. 디자인 감각과 함께 비즈니스 맥락을 읽는 상품기획 역량이 평가 포인트입니다.</p>
+      </div>
+      <div class="keyword-card" data-num="06">
+        <p class="keyword-card-tag">Key Keyword 06</p>
+        <p class="keyword-card-title">브랜드 아이덴티티 구축</p>
+        <p class="keyword-card-desc">서울패션위크 출신 크리에이티브 디렉터를 영입할 만큼 브랜딩 수준을 높이려는 의지가 있습니다. 로고·컬러·무드보드부터 캠페인 방향까지 일관된 브랜드 세계관을 설계하는 능력을 봅니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ BRAND A ══════════ -->
+<section id="brand-a" class="brand-a">
+
+  <div class="brand-a-hero">
+    <div>
+      <p class="section-tag green" style="margin-bottom:24px;">— Brand Proposal A · 아웃도어 영 캐주얼</p>
+      <div class="brand-name-display brand-name-a">
+        <span class="line1">TERRAL</span>
+        <span class="line2">테랄</span>
+      </div>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:18px; font-style:italic; color:rgba(143,190,110,0.7); margin-top:24px; letter-spacing:0.05em;">
+        "The Land Calls You."
+      </p>
+    </div>
+    <div class="brand-meta">
+      <div class="brand-meta-item">
+        <span class="brand-meta-label">브랜드명</span>
+        <span class="brand-meta-value"><strong>TERRAL (테랄)</strong> — 스페인어 Tierra(땅·대지)에서 파생. 자연과의 연결을 암시하면서도 세련된 어감을 가진 조어</span>
+      </div>
+      <div class="brand-meta-item">
+        <span class="brand-meta-label">포지션</span>
+        <span class="brand-meta-value"><strong>영 아웃도어 캐주얼</strong> — 웨스트우드의 정통성을 계승하되 20~30대 도심-자연 라이프스타일로 재해석</span>
+      </div>
+      <div class="brand-meta-item">
+        <span class="brand-meta-label">메인 타겟</span>
+        <span class="brand-meta-value"><strong>25~35세</strong> 남녀 / 고프코어·하이킹·캠핑 문화에 관심 있는 도시 거주 액티브 밀레니얼</span>
+      </div>
+      <div class="brand-meta-item">
+        <span class="brand-meta-label">가격대</span>
+        <span class="brand-meta-value">상의 <strong>5~12만원</strong> / 아우터 <strong>15~35만원</strong> — 웨스트우드 대비 약 20% 낮은 가격 포지션</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. BRAND OVERVIEW -->
+  <div class="brand-section-bar">
+    <div class="brand-section-bar-num">01</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Brand Overview</p>
+      <p class="brand-section-bar-ko">브랜드 개요</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row">
+      <div class="content-row-label"><span>concept</span>브랜드<br>컨셉</div>
+      <div class="content-body">
+        <p class="sub-heading a">자연을 입는 도시인을 위한 아웃도어</p>
+        <p class="body-text">TERRAL은 '대지(terra)의 에너지를 일상에 담는다'는 철학에서 출발합니다. 주말 등산·캠핑·트레킹과 평일 도심 출퇴근 사이를 자유롭게 오가는 20~30대의 라이프스타일에 맞춰, 기능성을 양보하지 않으면서도 스트리트·캐주얼 감도를 갖춘 아이템을 제안합니다.</p>
+        <p class="body-text">웨스트우드가 '정통 아웃도어의 실용성'을 핵심으로 한다면, TERRAL은 <strong>아웃도어 × 어반 × 서브컬처</strong>의 교차점에서 새로운 소비자를 만납니다. 고프코어(Gorpcore) 트렌드, 성수·홍대 중심의 스트리트 패션 감성, SNS 친화적 비주얼을 적극 활용합니다.</p>
+        <div class="chip-row">
+          <span class="chip a">Gorpcore</span>
+          <span class="chip a">Urban Outdoor</span>
+          <span class="chip a">Functional Beauty</span>
+          <span class="chip a">Gen Z / Millennial</span>
+          <span class="chip a">Accessible Price</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-row">
+      <div class="content-row-label"><span>message</span>브랜드<br>메시지</div>
+      <div class="content-body">
+        <div class="tri-grid">
+          <div class="tri-cell">
+            <p class="tri-cell-title a">슬로건</p>
+            <p class="tri-cell-body">"The Land Calls You."<br>대지가 너를 부른다 — 자연에 나가고 싶은 충동을 자극하는 액션 지향 메시지</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">서브 카피</p>
+            <p class="tri-cell-body">"Wear the Terrain"<br>지형을 입는다 — 기능성을 스타일로 전환하는 브랜드 철학 표현</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">Tone</p>
+            <p class="tri-cell-body">젊고 활기차되 진부하지 않음. 자연에 대한 진심을 담되 무겁지 않게. 도전적이고 캐주얼하게.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CONCEPT & IDENTITY -->
+  <div class="brand-section-bar">
+    <div class="brand-section-bar-num">02</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Concept & Identity</p>
+      <p class="brand-section-bar-ko">컨셉 & 아이덴티티</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row">
+      <div class="content-row-label"><span>philosophy</span>철학 &<br>가치</div>
+      <div class="content-body">
+        <div class="dual-col">
+          <div>
+            <p class="tri-cell-title a" style="font-size:16px; margin-bottom:12px;">Brand Philosophy</p>
+            <p class="body-text">자연은 소수의 전문 등산인만을 위한 공간이 아닙니다. TERRAL은 '자연은 모두의 것'이라는 믿음 아래, 처음 트레일에 나서는 20대부터 도심 캠핑을 즐기는 30대까지 누구든 자신감 있게 입을 수 있는 아웃도어를 만듭니다.</p>
+          </div>
+          <div>
+            <p class="tri-cell-title a" style="font-size:16px; margin-bottom:12px;">Core Value</p>
+            <p class="body-text"><strong style="color:var(--a-bright);">Accessible</strong> — 가격·기능·스타일 모두에서 진입 장벽을 낮춤<br><strong style="color:var(--a-bright);">Authentic</strong> — 진짜 자연 소재와 기능을 기반으로 한 신뢰<br><strong style="color:var(--a-bright);">Adaptive</strong> — 자연과 도심 사이를 유연하게 전환하는 베르사틸리티</p>
+          </div>
+        </div>
+        <div style="margin-top:32px;">
+          <p class="tri-cell-title a" style="font-size:16px; margin-bottom:12px;">Brand Tone & Manner</p>
+          <div class="tri-grid">
+            <div class="tri-cell">
+              <p class="tri-cell-title a">Visual Tone</p>
+              <p class="tri-cell-body">대지·이끼·소나무의 자연 그린 톤. 무광 질감과 원단 텍스처 강조. 과도한 그래픽 대신 소재와 실루엣으로 말함.</p>
+            </div>
+            <div class="tri-cell">
+              <p class="tri-cell-title a">Language Tone</p>
+              <p class="tri-cell-body">짧고 직관적인 문장. 영어·한국어 믹스. 자연과 행동을 연결하는 동사 중심 카피. SNS 친화적 해시태그 문화 반영.</p>
+            </div>
+            <div class="tri-cell">
+              <p class="tri-cell-title a">Attitude</p>
+              <p class="tri-cell-body">쿨하지만 접근 가능. 고급스럽지 않지만 싸구려도 아님. 야외 활동의 진짜 즐거움을 전달하는 진정성 있는 태도.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. TARGET -->
+  <div class="brand-section-bar">
+    <div class="brand-section-bar-num">03</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Target & Customer Insight</p>
+      <p class="brand-section-bar-ko">타겟 & 고객 인사이트</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row">
+      <div class="content-row-label"><span>target</span>타겟<br>분석</div>
+      <div class="content-body">
+        <div class="dual-col">
+          <div>
+            <p class="tri-cell-title a" style="font-size:16px; margin-bottom:16px;">Main Target</p>
+            <p class="body-text"><strong>25~32세 / 남녀 / 도시 거주</strong><br>직장 2~5년차. 주말 하이킹·캠핑에 관심 생기기 시작. SNS(인스타·유튜브)로 아웃도어 콘텐츠 소비. 패션에 관심 있어 '등산룩도 예쁘게 입고 싶다'는 니즈. 월 패션 지출 10~20만원대. 가성비 민감하나 트렌디한 디자인에는 지불 의향.</p>
+          </div>
+          <div>
+            <p class="tri-cell-title a" style="font-size:16px; margin-bottom:16px;">Sub Target</p>
+            <p class="body-text"><strong>20~24세 / 대학생·사회 초년생</strong><br>고프코어 트렌드 팔로워. 아이돌·인플루언서의 트레킹룩에 관심. 버짓이 제한적이나 SNS용 비주얼 아이템 구매 욕구 강함.<br><br><strong>33~40세 / 액티브 서브컬처 관심층</strong><br>웨스트우드 타겟보다 젊지만 정통 아웃도어 진입 전 단계의 스타일 우선형 소비자.</p>
+          </div>
+        </div>
+        <div style="margin-top:32px; padding:32px; background:rgba(74,124,89,0.1); border-left:3px solid var(--a-accent);">
+          <p class="tri-cell-title a" style="font-size:14px; margin-bottom:12px;">Key Insight</p>
+          <p class="body-text" style="margin:0;">"나는 전문 등산러는 아니지만, 자연 안에 있을 때 입는 옷도 내 스타일이어야 해. 근데 패션 브랜드 아웃도어룩은 기능이 없고, 기능성 아웃도어는 아빠 옷 같아." — 이 갭이 TERRAL의 기회입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MARKET POSITIONING -->
+  <div class="brand-section-bar">
+    <div class="brand-section-bar-num">04</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Market Positioning</p>
+      <p class="brand-section-bar-ko">시장 포지셔닝</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row">
+      <div class="content-row-label"><span>market</span>포지셔닝<br>분석</div>
+      <div class="content-body">
+        <div class="dual-col">
+          <div>
+            <p class="tri-cell-title a" style="font-size:14px; margin-bottom:12px;">경쟁 브랜드 분석</p>
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>브랜드</th>
+                  <th>포지션</th>
+                  <th>약점/기회</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>블랙야크 YAK</td>
+                  <td>영 아웃도어 시도</td>
+                  <td>모브랜드 이미지 탈피 한계</td>
+                </tr>
+                <tr>
+                  <td>코오롱스포츠 SERIES</td>
+                  <td>도심형 아웃도어</td>
+                  <td>가격 높음 (10만원↑)</td>
+                </tr>
+                <tr>
+                  <td>케이투(K2)</td>
+                  <td>중가 기능성</td>
+                  <td>스타일 감도 아쉬움</td>
+                </tr>
+                <tr>
+                  <td>웨스트우드</td>
+                  <td>중가 정통 아웃도어</td>
+                  <td>타겟 40~50대, 영층 소구 부족</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--a-bright); font-weight:500;">TERRAL</td>
+                  <td style="color:var(--a-bright);">영 어반 아웃도어</td>
+                  <td style="color:var(--a-bright);">→ 갭 공략</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p class="tri-cell-title a" style="font-size:14px; margin-bottom:16px;">Positioning Map</p>
+            <div class="pos-map" style="max-width:100%;">
+              <div class="pos-map-axis-h"></div>
+              <div class="pos-map-axis-v"></div>
+              <span class="pos-label" style="top:4px; left:50%; transform:translateX(-50%);">HIGH STYLE</span>
+              <span class="pos-label" style="bottom:4px; left:50%; transform:translateX(-50%);">FUNCTIONAL</span>
+              <span class="pos-label" style="left:4px; top:50%; transform:translateY(-50%);">YOUNG</span>
+              <span class="pos-label" style="right:4px; top:50%; transform:translateY(-50%);">OLDER</span>
+              <!-- dots -->
+              <div class="pos-dot" style="left:55%; top:30%; background:#8FBE6E; width:14px; height:14px;"></div>
+              <span class="pos-dot-label" style="left:55%; top:34%; color:var(--a-bright); font-size:9px;">TERRAL</span>
+              <div class="pos-dot" style="left:65%; top:55%; background:#555;"></div>
+              <span class="pos-dot-label" style="left:65%; top:59%; color:#555; font-size:9px;">Westwood</span>
+              <div class="pos-dot" style="left:70%; top:35%; background:#444;"></div>
+              <span class="pos-dot-label" style="left:70%; top:39%; color:#444; font-size:9px;">K2 Series</span>
+              <div class="pos-dot" style="left:40%; top:25%; background:#666;"></div>
+              <span class="pos-dot-label" style="left:40%; top:29%; color:#666; font-size:9px;">블랙야크YAK</span>
+              <div class="pos-dot" style="left:75%; top:20%; background:#444;"></div>
+              <span class="pos-dot-label" style="left:75%; top:24%; color:#444; font-size:9px;">코오롱SERIES</span>
+            </div>
+            <p style="font-size:11px; color:rgba(255,255,255,0.3); margin-top:36px; font-family:'Space Mono',monospace;">X축: YOUNG ← → OLDER / Y축: HIGH STYLE ↑ FUNCTIONAL ↓</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. DESIGN DIRECTION -->
+  <div class="brand-section-bar">
+    <div class="brand-section-bar-num">05</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Design Direction</p>
+      <p class="brand-section-bar-ko">디자인 방향성</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row">
+      <div class="content-row-label"><span>design</span>디자인<br>방향</div>
+      <div class="content-body">
+        <div class="tri-grid" style="margin-bottom:24px;">
+          <div class="tri-cell">
+            <p class="tri-cell-title a">실루엣</p>
+            <p class="tri-cell-body">오버사이즈와 슬림의 믹스. 짧은 기장의 퍼프 아우터, 와이드 트레킹 팬츠. 스트리트와 아웃도어의 경계를 허무는 레이어링에 최적화된 비율.</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">소재</p>
+            <p class="tri-cell-body">리사이클 나일론, 유기농 면 혼방, 경량 보아 플리스. 기능성(방수·속건)은 기본. 원단 텍스처 자체가 디자인이 되도록 소재 선택에 집중.</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">디테일</p>
+            <p class="tri-cell-body">노출 지퍼, 코드락, 스냅 버튼 등 아웃도어 하드웨어를 패션 포인트로 활용. 미니멀한 로고 배치(소형 자수·리플렉티브 로고). 지속가능 소재 태그 부착.</p>
+          </div>
+        </div>
+        <div>
+          <p class="tri-cell-title a" style="font-size:14px; margin-bottom:16px;">Color Palette</p>
+          <div class="palette">
+            <div class="swatch" style="background:#2C4A35;"><span class="swatch-label">Forest</span></div>
+            <div class="swatch" style="background:#8FBE6E;"><span class="swatch-label">Trail</span></div>
+            <div class="swatch" style="background:#C8D4A0;"><span class="swatch-label">Lichen</span></div>
+            <div class="swatch" style="background:#D4C5A0;"><span class="swatch-label">Stone</span></div>
+            <div class="swatch" style="background:#1A1A1A;"><span class="swatch-label">Obsidian</span></div>
+            <div class="swatch" style="background:#E8E4DC;"><span class="swatch-label">Birch</span></div>
+            <div class="swatch" style="background:#8B6A50;"><span class="swatch-label">Earth</span></div>
+          </div>
+          <p style="font-size:12px; color:rgba(255,255,255,0.3); margin-top:32px; line-height:1.8;">대지·숲·돌의 자연 팔레트를 기반으로. 시즌별 포인트 컬러(예: S/S 머스타드, F/W 버건디) 1~2색 추가.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. KEY LOOK -->
+  <div class="brand-section-bar">
+    <div class="brand-section-bar-num">06</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Key Look</p>
+      <p class="brand-section-bar-ko">키 룩 테마</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div style="padding-top:40px; padding-bottom:60px;">
+      <div class="look-grid">
+        <div class="look-card look-card-bg-a">
+          <div class="look-card-visual">TERRAL</div>
+          <div class="look-card-content">
+            <p class="look-card-num">LOOK 01</p>
+            <p class="look-card-theme">Trail to Street</p>
+            <p class="look-card-desc">경량 트레킹 재킷 + 와이드 카고 팬츠 + 로우 하이킹 부츠. 아웃도어 기능을 갖추되 성수동 카페에서도 어색하지 않은 룩.</p>
+          </div>
+        </div>
+        <div class="look-card look-card-bg-a">
+          <div class="look-card-visual">TERRAL</div>
+          <div class="look-card-content">
+            <p class="look-card-num">LOOK 02</p>
+            <p class="look-card-theme">Camp Core</p>
+            <p class="look-card-desc">오버핏 보아 플리스 + 슬림 트레킹 레깅스 + 캠핑 모자. 캠프사이트와 도심 스트릿 모두에서 작동하는 레이어링.</p>
+          </div>
+        </div>
+        <div class="look-card look-card-bg-a">
+          <div class="look-card-visual">TERRAL</div>
+          <div class="look-card-content">
+            <p class="look-card-num">LOOK 03</p>
+            <p class="look-card-theme">Summit Edit</p>
+            <p class="look-card-desc">하드쉘 재킷 + 압축 미드레이어 + 기능성 타이츠. 실제 등산 성능을 갖추면서도 그래픽이 없는 미니멀 스타일로 차별화.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7~11. PRODUCT / PRICE / CAMPAIGN / DIFF / OUTCOME -->
+  <div class="brand-section-bar">
+    <div class="brand-section-bar-num">07–11</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Product · Price · Campaign · Differentiation · Outcome</p>
+      <p class="brand-section-bar-ko">상품전략 · 가격 · 캠페인 · 차별화 · 기대효과</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row">
+      <div class="content-row-label"><span>strategy</span>통합<br>전략</div>
+      <div class="content-body">
+        <div class="tri-grid" style="margin-bottom:24px;">
+          <div class="tri-cell">
+            <p class="tri-cell-title a">Core Item</p>
+            <p class="tri-cell-body">경량 패커블 재킷 (시즌 핵심 아이템), 트레킹 팬츠 2종 (스키니/와이드), 보아 플리스 점퍼, 방수 쇼트 파카</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">Sub Item</p>
+            <p class="tri-cell-body">베이스레이어 (기능성 티셔츠·롱슬리브), 캡·버킷햇, 멀티백·힙색, 트레킹 양말 세트</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">Item Ratio</p>
+            <div class="ratio-bar" style="margin-top:12px;">
+              <div class="ratio-seg" style="flex:4; background:var(--a-bright);">아우터 40%</div>
+              <div class="ratio-seg" style="flex:3; background:var(--a-accent);">하의 30%</div>
+              <div class="ratio-seg" style="flex:2; background:#2C4A35;">상의 20%</div>
+              <div class="ratio-seg" style="flex:1; background:#1A2B1F; color:#8FBE6E; font-size:9px;">잡화 10%</div>
+            </div>
+          </div>
+        </div>
+        <div class="tri-grid" style="margin-bottom:24px;">
+          <div class="tri-cell">
+            <p class="tri-cell-title a">Price Strategy</p>
+            <p class="tri-cell-body">아우터 15~35만원 / 하의 5~12만원 / 상의 3~8만원. 웨스트우드 대비 15~20% 낮게 포지션. 앱 전용 할인 + SNS 공유 혜택으로 영층 진입 장벽 완화.</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">Campaign Direction</p>
+            <p class="tri-cell-body">"Your First Trail" — 처음 트레일에 나서는 사람들의 이야기. 하이커·캠퍼 인플루언서와 협업. 유튜브 쇼츠·릴스 중심 숏폼 콘텐츠.</p>
+          </div>
+          <div class="tri-cell">
+            <p class="tri-cell-title a">Brand Differentiation</p>
+            <p class="tri-cell-body">① 20~30대 영층 전용 아웃도어 (기존 자사 브랜드와 비겹침) ② 고프코어 무드 + 실제 기능성 겸비 ③ 성수·홍대 팝업 중심 경험 마케팅</p>
+          </div>
+        </div>
+        <div style="padding:32px; background:rgba(74,124,89,0.1); border-left:3px solid var(--a-bright);">
+          <p class="tri-cell-title a" style="font-size:14px; margin-bottom:12px;">Expected Outcome</p>
+          <p class="body-text" style="margin:0;">론칭 1년차 유통망 30~50개점(온라인 중심). 웨스트우드 기존 고객과 비겹치는 20~30대 신규 고객층 확보. 2년차 연 매출 50억원 목표. 자사 포트폴리오 연령대 다각화로 브랜드 그룹 리스크 분산 효과.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ BRAND DIVIDER ══════════ -->
+<div class="brand-divider"></div>
+
+
+<!-- ══════════ BRAND B ══════════ -->
+<section id="brand-b" class="brand-b">
+
+  <div class="brand-a-hero" style="padding-top:100px;">
+    <div>
+      <p class="section-tag pink" style="margin-bottom:24px;">— Brand Proposal B · 여성 캐주얼 중심</p>
+      <div class="brand-name-display brand-name-b">
+        <span class="line1">PÉTALE</span>
+        <span class="line2">페탈</span>
+      </div>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:18px; font-style:italic; color:rgba(226,127,160,0.7); margin-top:24px; letter-spacing:0.05em;">
+        "Bloom Wherever You Go."
+      </p>
+    </div>
+    <div class="brand-meta" style="border-color:rgba(194,69,106,0.2);">
+      <div class="brand-meta-item" style="border-color:rgba(255,255,255,0.06);">
+        <span class="brand-meta-label" style="color:rgba(232,127,160,0.6);">브랜드명</span>
+        <span class="brand-meta-value"><strong>PÉTALE (페탈)</strong> — 프랑스어로 '꽃잎'. 아웃도어의 자연 모티프를 여성스럽게 재해석. 영어 발음이 자연스럽고 감각적인 어감.</span>
+      </div>
+      <div class="brand-meta-item" style="border-color:rgba(255,255,255,0.06);">
+        <span class="brand-meta-label" style="color:rgba(232,127,160,0.6);">포지션</span>
+        <span class="brand-meta-value"><strong>여성 캐주얼 중심 아웃도어 라이프스타일</strong> — 아웃도어 기능성은 품되, 여성 캐주얼 시장 감성으로 어필. 일상복처럼 입는 여성 아웃도어.</span>
+      </div>
+      <div class="brand-meta-item" style="border-color:rgba(255,255,255,0.06);">
+        <span class="brand-meta-label" style="color:rgba(232,127,160,0.6);">메인 타겟</span>
+        <span class="brand-meta-value"><strong>25~38세 여성</strong> / 요가·필라테스·러닝 등 라이프스타일 스포츠 즐기는 도시 여성. 아웃도어보다 '애슬레저' 혹은 '캐주얼'로 인식하는 소비자.</span>
+      </div>
+      <div class="brand-meta-item" style="border-color:rgba(255,255,255,0.06);">
+        <span class="brand-meta-label" style="color:rgba(232,127,160,0.6);">가격대</span>
+        <span class="brand-meta-value">상의 <strong>4~9만원</strong> / 하의 <strong>5~12만원</strong> / 아우터 <strong>12~28만원</strong> — 여성 캐주얼 시장 평균가 포지션</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. BRAND OVERVIEW B -->
+  <div class="brand-section-bar" style="border-color:rgba(255,255,255,0.06);">
+    <div class="brand-section-bar-num">01</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Brand Overview</p>
+      <p class="brand-section-bar-ko">브랜드 개요</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row b-row">
+      <div class="content-row-label"><span>concept</span>브랜드<br>컨셉</div>
+      <div class="content-body">
+        <p class="sub-heading b">자연에서 영감받은 일상의 여성복</p>
+        <p class="body-text">PÉTALE은 아웃도어 브랜드가 아닙니다. <strong>자연에서 영감을 받은 여성 캐주얼 브랜드</strong>입니다. 기능성은 조용히 내재되어 있고, 겉으로는 꽃·잎·계절의 색감과 유려한 실루엣이 먼저 눈에 들어옵니다.</p>
+        <p class="body-text">엘레쎄가 스포티한 레트로 에너지를 여성에게도 제공한다면, PÉTALE은 '스포티함' 대신 '내추럴 페미닌'을 키워드로 완전히 다른 여성 소비자를 공략합니다. 주요 유통은 무신사·29CM·SSF숍 등 온라인 플랫폼 중심으로, 기존 자사 백화점 채널과 겹치지 않습니다.</p>
+        <div class="chip-row">
+          <span class="chip b">Natural Feminine</span>
+          <span class="chip b">Athleisure</span>
+          <span class="chip b">Everyday Outdoor</span>
+          <span class="chip b">Soft Functional</span>
+          <span class="chip b">Effortless Chic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-row b-row">
+      <div class="content-row-label"><span>message</span>브랜드<br>메시지</div>
+      <div class="content-body">
+        <div class="tri-grid">
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">슬로건</p>
+            <p class="tri-cell-body">"Bloom Wherever You Go."<br>어디서든 꽃처럼 — 일상의 모든 순간이 무대가 되는 여성을 위한 메시지.</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">서브 카피</p>
+            <p class="tri-cell-body">"Nature-Worn, City-Born"<br>자연에서 태어난 감성을, 도시에서 입다 — 브랜드의 이중성을 압축.</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">Tone</p>
+            <p class="tri-cell-body">따뜻하고 섬세하게. 인스타그램 피드처럼 아름다운 비주얼. 강하지 않고 조용하게 자신감 있는 어조.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CONCEPT B -->
+  <div class="brand-section-bar" style="border-color:rgba(255,255,255,0.06);">
+    <div class="brand-section-bar-num">02</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Concept & Identity</p>
+      <p class="brand-section-bar-ko">컨셉 & 아이덴티티</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row b-row">
+      <div class="content-row-label"><span>identity</span>철학 &<br>가치</div>
+      <div class="content-body">
+        <div class="dual-col">
+          <div>
+            <p class="tri-cell-title b" style="font-size:16px; margin-bottom:12px;">Brand Philosophy</p>
+            <p class="body-text">여성이 자연을 즐기는 방식은 다양합니다. 정상을 정복하려는 것이 아니라, 꽃길을 걷고 강변 피크닉을 즐기고 호수 앞에서 사진을 찍는 것. PÉTALE은 그 모든 '자연 안의 일상'을 아름답게 입힙니다.</p>
+          </div>
+          <div>
+            <p class="tri-cell-title b" style="font-size:16px; margin-bottom:12px;">Core Value</p>
+            <p class="body-text"><strong style="color:var(--b-bright);">Feminine</strong> — 여성의 취향과 감각을 가장 먼저 고려한 디자인<br><strong style="color:var(--b-bright);">Functional</strong> — 흡습속건·UV차단 등 기능은 조용히 내재<br><strong style="color:var(--b-bright);">Free</strong> — 등산로든 카페든 어디서도 자유롭게 어울리는 착용성</p>
+          </div>
+        </div>
+        <div style="margin-top:32px;">
+          <p class="tri-cell-title b" style="font-size:14px; margin-bottom:12px;">Brand Tone & Manner</p>
+          <div class="tri-grid">
+            <div class="tri-cell" style="background:var(--b-primary);">
+              <p class="tri-cell-title b">Visual Tone</p>
+              <p class="tri-cell-body">봄꽃·식물·자연광의 소프트 팔레트. 과하지 않은 플로럴·보타니컬 패턴. 화보는 야외 자연광 촬영 중심. 깨끗하고 여백 있는 레이아웃.</p>
+            </div>
+            <div class="tri-cell" style="background:var(--b-primary);">
+              <p class="tri-cell-title b">Language Tone</p>
+              <p class="tri-cell-body">감성적이고 서정적인 문장. '오늘의 나를 가장 예쁘게' 같은 일상 공감형 카피. 해시태그는 #데일리룩 #산책룩 #캠핑룩 믹스.</p>
+            </div>
+            <div class="tri-cell" style="background:var(--b-primary);">
+              <p class="tri-cell-title b">Attitude</p>
+              <p class="tri-cell-body">강하지 않지만 스스로 빛난다. 타인의 시선보다 나 자신의 감각. 자연 속에서 가장 자연스럽게 예쁜 나.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. TARGET B -->
+  <div class="brand-section-bar" style="border-color:rgba(255,255,255,0.06);">
+    <div class="brand-section-bar-num">03</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Target & Customer Insight</p>
+      <p class="brand-section-bar-ko">타겟 & 고객 인사이트</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row b-row">
+      <div class="content-row-label"><span>target</span>타겟<br>분석</div>
+      <div class="content-body">
+        <div class="dual-col">
+          <div>
+            <p class="tri-cell-title b" style="font-size:16px; margin-bottom:16px;">Main Target</p>
+            <p class="body-text"><strong>25~35세 여성 / 서울·수도권</strong><br>필라테스·요가·가벼운 하이킹 즐기는 여성. 무신사·29CM·인스타그램에서 패션 정보 수집. 기능성 아웃도어보다 '예쁜 스포츠웨어' 또는 '활동적 캐주얼'을 원함. 월 패션 지출 15~30만원. 브랜드 스토리와 감성에 반응하는 소비자.</p>
+          </div>
+          <div>
+            <p class="tri-cell-title b" style="font-size:16px; margin-bottom:16px;">Sub Target</p>
+            <p class="body-text"><strong>20~24세 / 패션 관심 여대생·사회초년생</strong><br>애슬레저 트렌드 팔로워. 예쁜 운동복·산책룩 수요 강함.<br><br><strong>36~45세 여성 / 라이프스타일 중시형</strong><br>등산·캠핑 시작하면서 기존 아웃도어 브랜드의 투박함에 거부감 있는 여성 소비자.</p>
+          </div>
+        </div>
+        <div style="margin-top:32px; padding:32px; background:rgba(194,69,106,0.1); border-left:3px solid var(--b-accent);">
+          <p class="tri-cell-title b" style="font-size:14px; margin-bottom:12px;">Key Insight</p>
+          <p class="body-text" style="margin:0;">"등산 갈 때도 예쁘게 입고 싶은데, 여성 아웃도어는 너무 투박하거나 남성복을 그대로 줄인 것 같아. 그렇다고 일반 캐주얼 브랜드 옷은 땀이 차거나 움직임이 불편하고." — 이 진짜 니즈가 PÉTALE의 출발점입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MARKET POSITIONING B -->
+  <div class="brand-section-bar" style="border-color:rgba(255,255,255,0.06);">
+    <div class="brand-section-bar-num">04</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Market Positioning</p>
+      <p class="brand-section-bar-ko">시장 포지셔닝</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row b-row">
+      <div class="content-row-label"><span>market</span>포지셔닝<br>분석</div>
+      <div class="content-body">
+        <div class="dual-col">
+          <div>
+            <p class="tri-cell-title b" style="font-size:14px; margin-bottom:12px;">경쟁 브랜드 분석</p>
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>브랜드</th>
+                  <th>포지션</th>
+                  <th>약점/기회</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>룰루레몬</td>
+                  <td>프리미엄 애슬레저</td>
+                  <td>가격 높음 (10~20만원)</td>
+                </tr>
+                <tr>
+                  <td>안다르</td>
+                  <td>K-애슬레저 대표</td>
+                  <td>아웃도어 기능성 부족</td>
+                </tr>
+                <tr>
+                  <td>젝시믹스</td>
+                  <td>가성비 애슬레저</td>
+                  <td>실내 운동 중심, 아웃도어 부족</td>
+                </tr>
+                <tr>
+                  <td>노스페이스 여성</td>
+                  <td>아웃도어 여성 라인</td>
+                  <td>패션 감도 낮음, 비싼 가격</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--b-bright); font-weight:500;">PÉTALE</td>
+                  <td style="color:var(--b-bright);">내추럴 페미닌 아웃도어</td>
+                  <td style="color:var(--b-bright);">→ 갭 공략</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p class="tri-cell-title b" style="font-size:14px; margin-bottom:16px;">Opportunity Area</p>
+            <p class="body-text">여성 애슬레저 시장(룰루레몬·안다르·젝시믹스)은 실내 운동복 중심. 여성 아웃도어 전문 브랜드는 기능 중심으로 패션 감도가 낮음. <strong style="color:var(--b-bright);">예쁘면서 기능적인 여성 아웃도어 캐주얼</strong>의 공백이 명확히 존재합니다.</p>
+            <p class="body-text">PÉTALE은 이 공백에서 애슬레저 소비자와 아웃도어 소비자를 동시에 흡수합니다. 온라인 플랫폼(무신사 우먼즈, 29CM)에서 애슬레저 카테고리와 아웃도어 카테고리 양쪽에 노출 가능한 유일한 포지션입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. DESIGN B -->
+  <div class="brand-section-bar" style="border-color:rgba(255,255,255,0.06);">
+    <div class="brand-section-bar-num">05</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Design Direction</p>
+      <p class="brand-section-bar-ko">디자인 방향성</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row b-row">
+      <div class="content-row-label"><span>design</span>디자인<br>방향</div>
+      <div class="content-body">
+        <div class="tri-grid" style="margin-bottom:24px;">
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">실루엣</p>
+            <p class="tri-cell-body">와이드-슬림 대비 활용. 허리 라인을 살린 후디·아노락. 미디 스커트+레깅스 레이어링. 전반적으로 여성 체형을 돋보이게 하는 A라인·머메이드 라인 비율.</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">소재</p>
+            <p class="tri-cell-body">고신축 4-way 스트레치, 흡습속건 기능사, 유기농 면 혼방 저지. 봄에는 시어·망사 소재 오버레이. 겨울엔 소프트쉘·보아 플리스. 촉감 좋은 소재 선택 중시.</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">디테일</p>
+            <p class="tri-cell-body">은은한 보타니컬 자수, 소형 플로럴 패턴 원단. 숨겨진 포켓, 조절 가능한 허리 코드. 브랜드 로고는 작고 우아하게. 리본·코드 등 페미닌 디테일 활용.</p>
+          </div>
+        </div>
+        <div>
+          <p class="tri-cell-title b" style="font-size:14px; margin-bottom:16px;">Color Palette</p>
+          <div class="palette">
+            <div class="swatch" style="background:#E8C5D0;"><span class="swatch-label">Blossom</span></div>
+            <div class="swatch" style="background:#C2456A;"><span class="swatch-label">Rose</span></div>
+            <div class="swatch" style="background:#A8C5A0;"><span class="swatch-label">Sage</span></div>
+            <div class="swatch" style="background:#E8D8C0;"><span class="swatch-label">Petal</span></div>
+            <div class="swatch" style="background:#B0A0C8;"><span class="swatch-label">Lavender</span></div>
+            <div class="swatch" style="background:#E8E4DC;"><span class="swatch-label">Ivory</span></div>
+            <div class="swatch" style="background:#2C2028;"><span class="swatch-label">Night</span></div>
+          </div>
+          <p style="font-size:12px; color:rgba(255,255,255,0.3); margin-top:32px; line-height:1.8;">꽃·허브·자연의 소프트 팔레트 기반. 계절별 시그니처 컬러(봄: 블로썸 핑크, 여름: 세이지 그린, 가을: 버건디, 겨울: 라벤더)로 시즌 무드 연출.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. KEY LOOK B -->
+  <div class="brand-section-bar" style="border-color:rgba(255,255,255,0.06);">
+    <div class="brand-section-bar-num">06</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Key Look</p>
+      <p class="brand-section-bar-ko">키 룩 테마</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div style="padding-top:40px; padding-bottom:60px;">
+      <div class="look-grid">
+        <div class="look-card look-card-bg-b">
+          <div class="look-card-visual">PÉTALE</div>
+          <div class="look-card-content">
+            <p class="look-card-num">LOOK 01</p>
+            <p class="look-card-theme" style="color:var(--b-bright);">Blossom Hike</p>
+            <p class="look-card-desc">플로럴 패턴 경량 아노락 + 스트레치 미디 레깅스 + 로우 트레킹 스니커즈. 꽃놀이 나들이에도, 가벼운 산책로에도 완벽한 룩.</p>
+          </div>
+        </div>
+        <div class="look-card look-card-bg-b">
+          <div class="look-card-visual">PÉTALE</div>
+          <div class="look-card-content">
+            <p class="look-card-num">LOOK 02</p>
+            <p class="look-card-theme" style="color:var(--b-bright);">Garden Camp</p>
+            <p class="look-card-desc">세이지 그린 소프트쉘 재킷 + A라인 미디 스커트 + 기능성 이너. 글램핑·캠핑 사이트에서 돋보이는, 기능과 감성의 균형.</p>
+          </div>
+        </div>
+        <div class="look-card look-card-bg-b">
+          <div class="look-card-visual">PÉTALE</div>
+          <div class="look-card-content">
+            <p class="look-card-num">LOOK 03</p>
+            <p class="look-card-theme" style="color:var(--b-bright);">Urban Bloom</p>
+            <p class="look-card-desc">크롭 후디 + 와이드 스웻 팬츠 + 캔버스 토트. 운동 후 카페로 직행해도 어색하지 않은 올데이 애슬레저 룩.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7~11 B -->
+  <div class="brand-section-bar" style="border-color:rgba(255,255,255,0.06);">
+    <div class="brand-section-bar-num">07–11</div>
+    <div class="brand-section-bar-info">
+      <p class="brand-section-bar-en">Product · Price · Campaign · Differentiation · Outcome</p>
+      <p class="brand-section-bar-ko">상품전략 · 가격 · 캠페인 · 차별화 · 기대효과</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="content-row b-row">
+      <div class="content-row-label"><span>strategy</span>통합<br>전략</div>
+      <div class="content-body">
+        <div class="tri-grid" style="margin-bottom:24px;">
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">Core Item</p>
+            <p class="tri-cell-body">시그니처 스트레치 레깅스, 플로럴 경량 재킷, 보타니컬 자수 후디, 크롭 소프트쉘 바람막이</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">Sub Item</p>
+            <p class="tri-cell-body">A라인 미디 스커트, 캔버스 에코백, 패브릭 버킷햇, 운동화 양말 세트, 요가 매트 가방</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">Item Ratio</p>
+            <div class="ratio-bar" style="margin-top:12px;">
+              <div class="ratio-seg" style="flex:3; background:var(--b-bright); color:#1C1018;">상의 30%</div>
+              <div class="ratio-seg" style="flex:3; background:var(--b-accent);">하의 30%</div>
+              <div class="ratio-seg" style="flex:25; background:#3A1F2A; color:var(--b-bright); font-size:9px;">아우터 25%</div>
+              <div class="ratio-seg" style="flex:15; background:#2A1520; color:rgba(255,255,255,0.4); font-size:9px;">잡화 15%</div>
+            </div>
+          </div>
+        </div>
+        <div class="tri-grid" style="margin-bottom:24px;">
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">Price Strategy</p>
+            <p class="tri-cell-body">상의 4~9만원 / 하의 5~12만원 / 아우터 12~28만원. 안다르·젝시믹스 가격대와 유사하게 포지션. 시즌 첫 구매 할인 + 리뷰 이벤트로 온라인 바이럴 유도.</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">Campaign Direction</p>
+            <p class="tri-cell-body">"오늘 꽃길 어때요?" — 일상 속 작은 자연 경험을 담는 캠페인. 라이프스타일 여성 인플루언서 협업. 인스타그램·핀터레스트 비주얼 마케팅 중심.</p>
+          </div>
+          <div class="tri-cell" style="background:var(--b-primary);">
+            <p class="tri-cell-title b">Brand Differentiation</p>
+            <p class="tri-cell-body">① 기능성 아웃도어와 여성 캐주얼 사이의 공백 직접 공략 ② 무신사 우먼즈·29CM 온라인 채널 중심 → 기존 자사 유통 비겹침 ③ 보타니컬 감성의 일관된 브랜드 세계관</p>
+          </div>
+        </div>
+        <div style="padding:32px; background:rgba(194,69,106,0.1); border-left:3px solid var(--b-bright);">
+          <p class="tri-cell-title b" style="font-size:14px; margin-bottom:12px;">Expected Outcome</p>
+          <p class="body-text" style="margin:0;">온라인 플랫폼(무신사·29CM) 입점 중심으로 초기 투자 최소화. 론칭 6개월 내 SNS 팔로워 5만 달성 목표. 여성 소비자 비중이 상대적으로 낮은 자사 포트폴리오에서 여성 타겟 비중 확대. 2년차 연 매출 30~50억원 목표로 애슬레저 시장 진입 교두보 확보.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <p class="footer-text">NEW BRAND PROPOSAL — 2026 · JIC PORTFOLIO · BRAND A: TERRAL · BRAND B: PÉTALE</p>
+</footer>
+
+</body>
+</html>
